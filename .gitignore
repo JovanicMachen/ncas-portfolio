@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.vercel
+.env*.local
+npm-debug.log*
+.DS_Store
+# local tooling and duplicate export (the served PDF lives in public/)
+.claude/
+export/
