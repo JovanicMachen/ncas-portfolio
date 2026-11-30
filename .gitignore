@@ -9,3 +9,6 @@ npm-debug.log*
 # local tooling and duplicate export (the served PDF lives in public/)
 .claude/
 export/
+
+.vercel
+.env*
