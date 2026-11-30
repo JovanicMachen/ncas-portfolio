@@ -14,7 +14,7 @@ export const profile = {
   location: "Tampa, Florida",
   github: "https://github.com/JovanicMachen",
   // Fill these in to show them in the hero and on the résumé. Empty values are not rendered.
-  email: "",
+  email: "jovanic.machen@go.sfcollege.edu",
   linkedin: "https://www.linkedin.com/in/jovanic-machen-157779307/",
   affiliations: [
     "NASA Community College Aerospace Scholars",
@@ -303,46 +303,14 @@ export const coursework: { code: string; name: string }[] = [
 
 export const campusActivities = ["Santa Fe College Honors Program", "Phi Theta Kappa (all Edge courses completed)", "Mathematics Club", "TRIO STEM3S"];
 
-/** Programs and experience, newest first. */
-export const experience: { org: string; role: string; dates: string; points: string[]; ref?: number }[] = [
-  {
-    org: "Columbia Engineering",
-    role: "Start Me Up, Software Engineer",
-    dates: "Jul to Aug 2026",
-    points: [
-      "Built DealFlow’s software systems and core product workflows from customer requirements.",
-      "Analyzed feedback from 100+ prospective customers using the NSF I-Corps method.",
-    ],
-  },
-  {
-    org: "Stanford University",
-    role: "Community College Outreach Program (CCOP)",
-    dates: "Jul to Aug 2026",
-    points: ["Worked with two Stanford mentors and explored university research labs."],
-  },
-  {
-    org: "Stanford University",
-    role: "Code in Place",
-    dates: "Apr to Jun 2026",
-    points: [
-      "Selected from about 66,000 applicants; completed the CS106A-based Python curriculum.",
-      "Python trading backtester featured by Code in Place from Professor Chris Piech.",
-    ],
-    ref: 10,
-  },
-  {
-    org: "Ascendia Systems AI",
-    role: "Founder",
-    dates: "Dec 2024 to Apr 2026",
-    points: ["Built AI automation for service businesses with a five-person team, using n8n, Python, REST APIs, and JSON."],
-  },
-  {
-    org: "CodePath",
-    role: "Technical Interview Prep",
-    dates: "Sep to Nov 2025",
-    points: ["Solved 80+ problems across a 10-week curriculum covering graphs, trees, and dynamic programming."],
-    ref: 11,
-  },
+/** Additional projects and programs listed by name in the portfolio and résumé. */
+export const additionalPrograms: { name: string; ref?: number }[] = [
+  ...moreProjects.map(({ title }) => ({ name: title })),
+  { name: "Columbia Engineering Start Me Up" },
+  { name: "Stanford Community College Outreach Program (CCOP)" },
+  { name: "Stanford Code in Place", ref: 10 },
+  { name: "Ascendia Systems AI" },
+  { name: "CodePath Technical Interview Prep", ref: 11 },
 ];
 
 /** Shorter courses and programs, listed without detail. */

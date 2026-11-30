@@ -1,9 +1,9 @@
 import { Fragment } from "react";
 
-/** Numbered superscript citation. Shown only in the printed PDF (NCAS requirement); on the website sources live on /references. */
+/** Numbered superscript citation shared by the website and PDF. */
 export function Cite({ n }: { n: number[] }) {
   return (
-    <sup className="cite print-cite ml-[0.1em] font-mono text-[0.62em] font-medium tracking-normal text-cobalt">
+    <sup className="cite ml-[0.1em] font-mono text-[0.62em] font-medium tracking-normal text-cobalt">
       [
       {n.map((k, i) => (
         <Fragment key={k}>

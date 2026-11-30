@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { profile } from "@/lib/content";
+import { Cite } from "@/components/Rich";
+import { additionalPrograms, profile } from "@/lib/content";
 
 /**
  * One-page résumé. Typography is set in absolute points (not rem) so the printed sheet
@@ -65,43 +66,12 @@ export default function Resume() {
       </section>
 
       <section>
-        <H>Experience</H>
-        <div className="r-row">
-          <p><strong>Columbia Engineering</strong> · Start Me Up, Software Engineer</p>
-
-        </div>
-        <ul className="r-list">
-          <li>Built DealFlow’s software systems and product workflows; analyzed feedback from 100+ prospective customers (NSF I-Corps).</li>
-        </ul>
-        <div className="r-row">
-          <p><strong>Stanford University</strong> · Code in Place</p>
-
-        </div>
-        <ul className="r-list">
-          <li>Selected from about 66,000 applicants; Python trading backtester featured by Professor Chris Piech.</li>
-        </ul>
-        <div className="r-row">
-          <p><strong>Ascendia Systems AI</strong> · Founder</p>
-
-        </div>
-        <ul className="r-list">
-          <li>Built AI automation for service businesses with a five-person team using n8n, Python, REST APIs, and JSON.</li>
-        </ul>
-      </section>
-
-      <section>
         <H>Projects</H>
         <div className="r-row">
           <p><strong>Environmental Health Intelligence</strong> · Python, Open-Meteo API, OpenAI API, pytest</p>
         </div>
         <ul className="r-list">
           <li>Combines temperature, humidity, PM2.5, PM10, and ozone data into an estimated allergy risk score, with pytest unit tests.</li>
-        </ul>
-        <div className="r-row">
-          <p><strong>Quant Trader</strong> · Python, Yahoo Finance API</p>
-        </div>
-        <ul className="r-list">
-          <li>Moving-average backtester with separate data, strategy, and portfolio modules, compared against buy-and-hold.</li>
         </ul>
         <div className="r-row">
           <p><strong>indoorability</strong> · Swift, ARKit, LiDAR, MapKit, OCR</p>
@@ -112,9 +82,18 @@ export default function Resume() {
       </section>
 
       <section>
-        <H>Programs &amp; Activities</H>
+        <H>Programs</H>
         <ul className="r-list">
-          <li>NASA NCAS Student Challenge · Stanford CCOP · CodePath Technical Interview Prep · Harvard CS50P</li>
+          <li>
+            {additionalPrograms.map(({ name, ref }, index) => (
+              <span key={name}>
+                {index > 0 && " · "}
+                {name}
+                {ref && <Cite n={[ref]} />}
+              </span>
+            ))}
+          </li>
+          <li>NASA NCAS Student Challenge · Harvard CS50P</li>
           <li>Hackathons: DivHacks (assembled the team), SwampHacks (led a four-person team), HackPrinceton, Code in Place, BCI Build Sprint, USF</li>
         </ul>
       </section>

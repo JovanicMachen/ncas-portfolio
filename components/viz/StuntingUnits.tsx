@@ -2,6 +2,8 @@
  * Unit chart of the reported study figures (server component — static SVG, prints crisply).
  * Each square represents 500 children; values are rounded to the nearest square.
  */
+import { Cite } from "@/components/Rich";
+
 const TOTAL = 119_507;
 const FLAGGED = 14_629;
 const UNIT = 500;
@@ -32,7 +34,7 @@ export default function StuntingUnits() {
         <figcaption className="mt-3 font-mono text-[12.5px] leading-relaxed text-mute">
           □ = {UNIT} children (rounded). <span className="text-cobalt">■</span> {FLAGGED.toLocaleString("en-US")} currently
           non-stunted children flagged with elevated modeled future risk = {pct}% of the {TOTAL.toLocaleString("en-US")}-child dataset.
-          Source: reported study figures.<sup className="print-cite">[3]</sup>
+          Source: reported study figures.<Cite n={[3]} />
         </figcaption>
       </div>
       <dl className="col-span-12 grid grid-cols-2 content-start gap-x-6 gap-y-6 md:col-span-5">

@@ -684,9 +684,6 @@ body {
 
 /* ───────────── Print ───────────── */
 
-.print-cite {
-  display: none;
-}
 .print-only {
   display: none;
 }
@@ -726,8 +723,7 @@ body {
   .print-only {
     display: block !important;
   }
-  span.print-only,
-  .print-cite {
+  span.print-only {
     display: inline !important;
   }
 

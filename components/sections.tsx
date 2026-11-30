@@ -25,10 +25,9 @@ import {
   careers,
   coursework,
   hackathons,
-  experience,
+  additionalPrograms,
   campusActivities,
   moreProjects,
-  isFullProject,
   type MoreProject,
   plan,
   profile,
@@ -225,7 +224,7 @@ export function ProjectArticle({ p, heading = "h3" }: { p: Project; heading?: "h
             </dl>
           </Expandable>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-rule pt-3 font-mono text-[12.5px] text-mute">
-            {p.refs.length > 0 && <span className="print-only hidden">References <Cite n={p.refs} /></span>}
+            {p.refs.length > 0 && <span>References <Cite n={p.refs} /></span>}
             {p.repo && <ExtLink href={p.repo.href}>{p.repo.label}</ExtLink>}
           </div>
         </div>
@@ -275,12 +274,6 @@ export function ProjectsSection() {
           {projects.map((p) => (
             <ProjectArticle key={p.id} p={p} />
           ))}
-        </div>
-        <div className="mt-6 border-t border-ink pt-5">
-          <Annot>More projects</Annot>
-          <div className="divide-y divide-rule">
-            {moreProjects.map((p) => (isFullProject(p) ? <ProjectArticle key={p.id} p={p} /> : <MoreProjectArticle key={p.id} p={p} />))}
-          </div>
         </div>
       </Frame>
     </section>
@@ -388,7 +381,7 @@ export function EducationSection() {
   return (
     <section id="education" className={pad} aria-labelledby="education-h">
       <Frame>
-        <SectionHeader n="05" label="Education" title={<span id="education-h">Education &amp; experience</span>} />
+        <SectionHeader n="05" label="Education" title={<span id="education-h">Education</span>} />
         <div className="mt-12 grid grid-cols-12 gap-x-6 gap-y-14 print:mt-6 print:gap-y-6">
           <div className="col-span-12 md:col-span-4">
             <p className="font-display text-2xl font-medium tracking-tight">{profile.institution}</p>
@@ -412,35 +405,15 @@ export function EducationSection() {
             </ul>
           </div>
 
-          <div className="col-span-12 md:col-span-4"><Annot>Experience &amp; programs</Annot></div>
-          <ol className="col-span-12 md:col-span-8">
-            {experience.map((e) => (
-              <li key={e.role} className="avoid-break border-t border-rule py-5 print:py-3">
-
-                <div>
-                  <p className="font-display text-lg font-medium tracking-tight">
-                    {e.role}
-                    {e.ref && <Cite n={[e.ref]} />}
-                  </p>
-                  <p className="font-mono text-[12.5px] uppercase tracking-[0.1em] text-mute">{e.org}</p>
-                  <ul className="mt-2 list-[square] space-y-1 pl-4 text-sm leading-relaxed marker:text-cobalt">
-                    {e.points.map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
-                </div>
+          <div className="col-span-12 md:col-span-4"><Annot>Programs</Annot></div>
+          <ul className="col-span-12 grid gap-x-8 sm:grid-cols-2 md:col-span-8">
+            {[...additionalPrograms, ...programs].map((p) => (
+              <li key={p.name} className="avoid-break border-t border-rule py-2.5 text-sm">
+                {p.name}
+                {p.ref && <Cite n={[p.ref]} />}
               </li>
             ))}
-            {programs.map((p) => (
-              <li key={p.name} className="avoid-break flex flex-wrap items-baseline gap-x-4 border-t border-rule py-3 text-sm">
-                <p className="w-44 shrink-0 font-mono text-[12.5px] uppercase tracking-[0.1em] text-mute">{p.org}</p>
-                <p>
-                  {p.name}
-                  {p.ref && <Cite n={[p.ref]} />}
-                </p>
-              </li>
-            ))}
-          </ol>
+          </ul>
 
           <div className="col-span-12 md:col-span-4"><Annot>Hackathons</Annot></div>
           <ul className="col-span-12 grid grid-cols-1 gap-x-8 sm:grid-cols-2 md:col-span-8 lg:grid-cols-3">
