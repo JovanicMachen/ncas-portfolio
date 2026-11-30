@@ -6,7 +6,11 @@
  */
 const RAMP = "  ..··:-=+*#";
 
-export default function Ascii({ rows = 4, cols = 200, seed = 0, className = "" }: { rows?: number; cols?: number; seed?: number; className?: string }) {
+export default function Ascii({ id, seed }: { id: string; seed: number }) {
+  const rows = 96;
+  const cols = 60;
+  const lineHeight = 12;
+  const tileWidth = cols * 6;
   const lines: string[] = [];
   for (let r = 0; r < rows; r++) {
     let s = "";
@@ -18,8 +22,17 @@ export default function Ascii({ rows = 4, cols = 200, seed = 0, className = "" }
     lines.push(s);
   }
   return (
-    <div aria-hidden="true" className={`ascii no-print ${className}`}>
-      {lines.join("\n")}
-    </div>
+    <svg aria-hidden="true" className="ascii absolute inset-0 h-full w-full">
+      <defs>
+        <pattern id={id} patternUnits="userSpaceOnUse" width={tileWidth} height={rows * lineHeight}>
+          {lines.map((line, row) => (
+            <text key={row} x={0} y={10 + row * lineHeight} textLength={tileWidth} lengthAdjust="spacing">
+              {line}
+            </text>
+          ))}
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${id})`} />
+    </svg>
   );
 }

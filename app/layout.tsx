@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
 import { IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
@@ -7,7 +6,6 @@ import { MotionProvider } from "@/components/Reveal";
 import Nav from "@/components/Nav";
 import Cursor from "@/components/Cursor";
 import Ascii from "@/components/Ascii";
-import PrintButton from "@/components/PrintButton";
 import { profile } from "@/lib/content";
 import { themeScript } from "@/lib/theme";
 
@@ -35,10 +33,6 @@ function Footer() {
           <a href={profile.github} target="_blank" rel="noopener noreferrer" className="blink">[GitHub]</a>
           {profile.linkedin && <><span>·</span><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="blink">[LinkedIn]</a></>}
           {profile.email && <><span>·</span><a href={`mailto:${profile.email}`} className="blink">[Email]</a></>}
-          <span>·</span>
-          <Link href="/portfolio" className="blink">[Full portfolio]</Link>
-          <span>·</span>
-          <PrintButton variant="bracket" label="PDF" />
         </p>
       </div>
     </footer>
@@ -64,10 +58,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="relative overflow-x-clip">
             {/* generative side gutters */}
             <div aria-hidden className="no-print absolute inset-y-0 left-0 hidden overflow-hidden xl:block" style={{ width: "calc((100% - 1200px) / 2)" }}>
-              <Ascii rows={460} cols={60} seed={1.3} />
+              <Ascii id="gutter-left" seed={1.3} />
             </div>
             <div aria-hidden className="no-print absolute inset-y-0 right-0 hidden overflow-hidden xl:block" style={{ width: "calc((100% - 1200px) / 2)" }}>
-              <Ascii rows={460} cols={60} seed={2.9} />
+              <Ascii id="gutter-right" seed={2.9} />
             </div>
             <div className="frame-x relative mx-auto max-w-frame border-rule xl:border-x">
               <main id="main">{children}</main>

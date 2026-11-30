@@ -10,6 +10,7 @@ import PrintButton from "./PrintButton";
 
 export default function Nav() {
   const path = usePathname();
+  const showDownload = path !== "/" && path !== "/portfolio";
   const [more, setMore] = useState(false);
   const [open, setOpen] = useState(false);
   const moreRef = useRef<HTMLLIElement>(null);
@@ -65,9 +66,11 @@ export default function Nav() {
                     </Link>
                   </li>
                 ))}
-                <li className="mt-2 border-t border-rule px-4 pt-3">
-                  <PrintButton variant="bracket" label="Download PDF" className="text-[13px]" />
-                </li>
+                {showDownload && (
+                  <li className="mt-2 border-t border-rule px-4 pt-3">
+                    <PrintButton variant="bracket" label="Download PDF" className="text-[13px]" />
+                  </li>
+                )}
               </ul>
             )}
           </li>
@@ -77,13 +80,13 @@ export default function Nav() {
           <ThemeToggle />
           <button
             type="button"
-            className="inline-flex items-center gap-2 font-mono text-[13px] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center lg:hidden"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((o) => !o)}
           >
             {open ? <X size={16} strokeWidth={1.5} aria-hidden /> : <Menu size={16} strokeWidth={1.5} aria-hidden />}
-            [Index]
           </button>
         </div>
       </div>
@@ -102,9 +105,11 @@ export default function Nav() {
                 </Link>
               </li>
             ))}
-            <li className="col-span-2 pt-3">
-              <PrintButton variant="bracket" label="Download PDF" className="text-[13px]" />
-            </li>
+            {showDownload && (
+              <li className="col-span-2 pt-3">
+                <PrintButton variant="bracket" label="Download PDF" className="text-[13px]" />
+              </li>
+            )}
           </ul>
         </div>
       )}

@@ -4,7 +4,7 @@ import PortfolioButton from "@/components/PortfolioButton";
 import Portrait from "@/components/Portrait";
 import WaveField from "@/components/viz/WaveField";
 import HeroExplain from "@/components/HeroExplain";
-import { profile } from "@/lib/content";
+import { pages, profile } from "@/lib/content";
 
 /** `wordmark`: the logo already spells out the name, so the text is not repeated. */
 const UNIVERSITIES: { name: string; logo?: string; wordmark?: boolean }[] = [
@@ -56,9 +56,9 @@ export default function Home() {
         </ul>
       </div>
 
-      {/* One entry point to everything: the complete portfolio on a single page */}
-      <div className="home-cta flex justify-center px-6 pb-2 pt-20 sm:pt-24">
-        <PortfolioButton />
+      <div className="home-cta flex flex-wrap justify-center gap-4 px-6 pb-2 pt-20 sm:pt-24">
+        <PortfolioButton href="/portfolio" label="View portfolio" />
+        <PortfolioButton href={pages[0].href} label="Go in order" pattern="chevrons" />
       </div>
 
 

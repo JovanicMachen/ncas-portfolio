@@ -33,7 +33,7 @@
   color-scheme: dark;
 }
 
-/* generative ASCII texture (dividers + side gutters) */
+/* Generative ASCII side gutters */
 .ascii {
   white-space: pre;
   overflow: hidden;
@@ -41,8 +41,7 @@
   pointer-events: none;
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  line-height: 1.2;
-  color: rgb(var(--c-ink) / 0.34);
+  fill: rgb(var(--c-ink) / 0.34);
 }
 
 /* portrait dial marker */
@@ -260,6 +259,23 @@ input:focus:not(:focus-visible) {
   to {
     transform: translateX(-80px);
   }
+}
+.pb-sequence {
+  border-color: var(--cobalt);
+}
+.pb-sequence::before {
+  background: rgb(35 65 155);
+}
+.pb-sequence:hover,
+.pb-sequence:focus-visible {
+  color: #fff;
+}
+.pb-sequence:hover .pb-waves path,
+.pb-sequence:focus-visible .pb-waves path {
+  stroke: rgb(255 255 255 / 0.55);
+}
+.pb-sequence .pb-flow {
+  animation-direction: reverse;
 }
 .pb-label {
   display: inline-flex;
@@ -589,59 +605,43 @@ body {
   max-width: 8.5in;
   margin-inline: auto;
   padding: 0.6in 0.65in;
-  font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 13px;
-  line-height: 1.42;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 11pt;
+  line-height: 1.35;
 }
 .resume-sheet section {
   margin-top: 1.05em;
 }
 .r-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 0.4em 2em;
-  border-bottom: 1.5px solid var(--r-ink);
-  padding-bottom: 0.6em;
+  text-align: center;
 }
 .r-name {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 500;
-  font-size: 2.15em;
-  letter-spacing: -0.03em;
-  line-height: 1;
+  font-weight: 700;
+  font-size: 1.8em;
+  line-height: 1.1;
 }
 .r-title {
-  margin-top: 0.3em;
-  color: #3459c7;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.78em;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  margin-top: 0.25em;
+  font-size: 0.95em;
 }
 .r-contact {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.78em;
-  text-align: right;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.15em 0.6em;
+  margin-top: 0.4em;
+  font-size: 0.95em;
+  overflow-wrap: anywhere;
 }
 .r-contact a {
-  text-decoration: none;
-  color: inherit;
-}
-.r-sep {
-  color: #9a968d;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
 }
 .r-h {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.74em;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #3459c7;
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 0.2em;
-  margin-bottom: 0.4em;
+  font-size: 1.05em;
+  font-weight: 700;
+  border-bottom: 1px solid var(--r-ink);
+  margin-bottom: 0.35em;
 }
 .r-row {
   display: flex;
@@ -651,34 +651,16 @@ body {
   margin-top: 0.35em;
 }
 .r-meta {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.78em;
-  color: #5f5e5a;
-}
-.r-sub {
   font-style: italic;
-  color: #3d3d3a;
 }
 .r-list {
   margin-top: 0.15em;
-}
-.r-list li {
-  position: relative;
-  padding-left: 0.95em;
-}
-.r-list li::before {
-  content: "▪";
-  position: absolute;
-  left: 0;
-  color: #3459c7;
+  list-style: disc;
+  padding-inline-start: 1.25em;
 }
 @media (max-width: 640px) {
   .resume-sheet {
     padding: 1.4rem 1.1rem;
-    font-size: 12.5px;
-  }
-  .r-contact {
-    text-align: left;
   }
 }
 
@@ -807,12 +789,9 @@ body {
     border: 0 !important;
     padding: 0 !important;
     max-width: none !important;
-    font-size: 9.8pt !important;
-    line-height: 1.38 !important;
+    font-size: 11pt !important;
+    line-height: 1.35 !important;
     break-inside: avoid;
-  }
-  .resume-sheet .r-contact {
-    text-align: right !important;
   }
 
   #skills,

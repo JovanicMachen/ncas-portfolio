@@ -14,8 +14,8 @@ export default function Resume() {
   const contact = [
     profile.location,
     profile.email && { href: `mailto:${profile.email}`, label: profile.email },
-    profile.linkedin && { href: profile.linkedin, label: profile.linkedin.replace(/^https?:\/\/(www\.)?/, "") },
-    { href: profile.github, label: profile.github.replace(/^https?:\/\//, "") },
+    profile.linkedin && { href: profile.linkedin, label: "LinkedIn" },
+    { href: profile.github, label: "GitHub" },
   ].filter(Boolean) as (string | { href: string; label: string })[];
 
   return (
@@ -25,25 +25,24 @@ export default function Resume() {
           <h2 className="r-name">{profile.name}</h2>
           <p className="r-title">Computer Science Student · Aspiring Quantitative Researcher</p>
         </div>
-        <p className="r-contact">
+        <ul className="r-contact">
           {contact.map((c, i) => (
-            <span key={i}>
-              {i > 0 && <span className="r-sep"> · </span>}
+            <li key={i}>
               {typeof c === "string" ? c : <a href={c.href}>{c.label}</a>}
-            </span>
+            </li>
           ))}
-        </p>
+        </ul>
       </header>
 
       <section>
         <H>Education</H>
         <div className="r-row">
           <p><strong>Santa Fe College</strong>, Associate in Arts, Computer Science Transfer Pathway</p>
-          <p className="r-meta">GPA 4.0</p>
+          <p className="r-meta">4.0 GPA</p>
         </div>
         <ul className="r-list">
           <li>Dean’s List, Spring and Fall 2026 · Honors Program · Phi Theta Kappa · Mathematics Club · TRIO STEM3S</li>
-          <li>Coursework: College Algebra; Introduction to Programming; Computer Concepts; College Composition I and II</li>
+          <li>Coursework: College Algebra; Introduction to Programming; Computer Concepts; Introduction to Environmental Science; College Composition I and II</li>
         </ul>
       </section>
 
